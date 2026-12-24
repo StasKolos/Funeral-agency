@@ -1,21 +1,15 @@
-'use client';
-
 import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import GraveImprovementPriceTable from '@/c-widgets/graveImprovementPriceTable/graveImprovementPriceTable';
-import {
-    formatGraveImprovementPrice,
-    graveImprovementItems,
-} from '@/d-shared/data/graveImprovementItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
+import { agency } from '@/d-shared/config/agency';
+import { graveImprovementItems } from '@/d-shared/data/graveImprovementItems';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './graveImprovementServices.module.scss';
 
 const GraveImprovementServices = () => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section
             className={clsx('section-wrapper', s['wrapper'])}
@@ -26,10 +20,7 @@ const GraveImprovementServices = () => {
                     <p>Стоимость работ после бесплатного замера</p>
                     <h2>Благоустройство мест захоронений</h2>
                 </div>
-                <ul
-                    className={s['items']}
-                    ref={listRef}
-                >
+                <ul className={s['items']}>
                     {graveImprovementItems.map((item) => (
                         <li
                             className={s['item']}
@@ -38,19 +29,16 @@ const GraveImprovementServices = () => {
                         >
                             <div className={s['item-header']}>
                                 <h3>{item.name}</h3>
-                                <p>{`От ${formatGraveImprovementPrice(item.price)} ₽`}</p>
+                                <p>{`От ${formatPrice(item.price)} ₽`}</p>
                             </div>
                             <div className={s['item-content']}>
                                 <Image
                                     alt={item.image.alt}
                                     className={s['image']}
                                     height={600}
-                                    sizes={[
-                                        '(max-width: 400px) calc(100vw - 88px)',
-                                        '(max-width: 600px) calc(100vw - 128px)',
-                                        '(max-width: 1100px) calc(100vw - 144px)',
-                                        '420px',
-                                    ].join(', ')}
+                                    sizes={
+                                        '(max-width: 720px) 90vw, (max-width: 1466px) 29vw, 422px'
+                                    }
                                     src={item.image.src}
                                     width={800}
                                 />
@@ -75,7 +63,7 @@ const GraveImprovementServices = () => {
                             </div>
                             <Link
                                 className={s['button']}
-                                href={'tel:+79625873238'}
+                                href={agency.phoneLink}
                             >
                                 Заказать
                             </Link>

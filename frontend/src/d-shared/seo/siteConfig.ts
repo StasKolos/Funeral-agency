@@ -1,33 +1,18 @@
-/* eslint-disable max-lines */
-import type { Metadata, MetadataRoute } from 'next';
+import type { Metadata } from 'next';
 
+import { agency } from '@/d-shared/config/agency';
+import { getBreadcrumbItems, type PageLink, pages } from '@/d-shared/config/navigation';
 import { SITE_KEYWORDS } from '@/d-shared/seo/siteKeywords';
 import { inlineText } from '@/d-shared/utils/inlineText';
 
-export const SITE_NAME = 'Грань ДВ';
-export const SITE_URL = 'https://грань-дв-хабаровск.рф';
+const SITE_URL = 'https://грань-дв-хабаровск.рф';
 export const SITE_HOST = new URL(SITE_URL).hostname;
 export const SITE_LOCALE = 'ru_RU';
 export const SITE_OG_IMAGE = '/og-image.png';
 export const SITE_OG_IMAGE_HEIGHT = 630;
 export const SITE_OG_IMAGE_WIDTH = 1200;
-export const SITE_PHONE = '+79625873238';
-export const SITE_EMAIL = 'z-l00@bk.ru';
-export const SITE_ADDRESS_STREET = 'улица Карла Маркса, дом 176';
-export const SITE_ADDRESS_CITY = 'Хабаровск';
-export const SITE_ADDRESS_REGION = 'Хабаровский край';
-export const SITE_ADDRESS_COUNTRY = 'RU';
-export const SITE_LATITUDE = 48.502546;
-export const SITE_LONGITUDE = 135.137629;
-export const SITE_2GIS_URL = 'https://2gis.ru/khabarovsk/firm/70000001101924571';
-export const SITE_YANDEX_MAPS_URL = 'https://yandex.ru/maps/org/gran_dv/245556292587/';
-export const SITE_TELEGRAM_URL = 'https://t.me/ritual_uslugi_khv';
-export const SITE_WHATSAPP_URL = 'https://wa.me/79625873238';
 
-const TITLE_TEMPLATE = `%s | ${SITE_NAME}`;
-const DEFAULT_CHANGE_FREQUENCY = 'weekly';
-const HOME_PRIORITY = 1;
-const SECTION_PRIORITY = 0.8;
+const TITLE_TEMPLATE = `%s | ${agency.name}`;
 const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export const SITE_DESCRIPTION = inlineText`
@@ -35,39 +20,32 @@ export const SITE_DESCRIPTION = inlineText`
     и благоустройство захоронений. Помощь 24/7.
 `;
 
-export type SiteRoute = {
-    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+export type SiteRoute = PageLink & {
     description: string;
     offerPrice?: string;
-    path: string;
-    priority: number;
     title: string;
 };
 
 const createSectionRoute = (
-    path: string,
+    page: PageLink,
     title: string,
     description: string,
     offerPrice?: string,
 ): SiteRoute => ({
-    path,
+    ...page,
     title,
     description,
     ...(offerPrice ? { offerPrice } : {}),
-    changeFrequency: DEFAULT_CHANGE_FREQUENCY,
-    priority: SECTION_PRIORITY,
 });
 
 export const SITE_ROUTES = {
     home: {
-        path: '/',
+        ...pages.home,
         title: 'Ритуальные услуги и ритуальное агентство в Хабаровске | Грань ДВ',
         description: SITE_DESCRIPTION,
-        changeFrequency: DEFAULT_CHANGE_FREQUENCY,
-        priority: HOME_PRIORITY,
     },
     funeralService: createSectionRoute(
-        '/funeral',
+        pages.funeral,
         'Организация похорон в Хабаровске',
         inlineText`
             Организация похорон в Хабаровске от 21 000 ₽: перевозка в морг, оформление
@@ -76,7 +54,7 @@ export const SITE_ROUTES = {
         '21000',
     ),
     cremationService: createSectionRoute(
-        '/cremation',
+        pages.cremation,
         'Кремация тела человека: цена в Хабаровске',
         inlineText`
             Кремация тела человека в Хабаровске: платная кремация от 19 000 ₽
@@ -85,7 +63,7 @@ export const SITE_ROUTES = {
         '19000',
     ),
     cargoService: createSectionRoute(
-        '/cargo',
+        pages.cargo,
         'Перевозка тела умершего в Хабаровске',
         inlineText`
             Перевозка умершего в Хабаровске от 1 200 ₽. Доставка в морг, авиа-
@@ -94,7 +72,7 @@ export const SITE_ROUTES = {
         '1200',
     ),
     graveImprovementService: createSectionRoute(
-        '/grave-improvement',
+        pages.graveImprovement,
         'Благоустройство могил и установка памятника в Хабаровске',
         inlineText`
             Благоустройство могил в Хабаровске от 3 000 ₽: уборка, замеры,
@@ -103,7 +81,7 @@ export const SITE_ROUTES = {
         '3000',
     ),
     products: createSectionRoute(
-        '/products',
+        pages.products,
         'Ритуальные товары и принадлежности в Хабаровске',
         inlineText`
             Ритуальные товары и принадлежности в Хабаровске:
@@ -111,18 +89,18 @@ export const SITE_ROUTES = {
         `,
     ),
     contacts: createSectionRoute(
-        '/contacts',
+        pages.contacts,
         'Контакты ритуального агентства в Хабаровске',
         inlineText`
-            Контакты «Грань ДВ» в Хабаровске: адрес офиса, схема проезда, WhatsApp и Telegram.
-            Свяжитесь с нами для консультации и срочной помощи 24/7.
+            «${agency.name}» в Хабаровске, ул. ${agency.address.short}. Схема проезда,
+            WhatsApp и Telegram. Круглосуточная помощь по телефону ${agency.phoneLabel}.
         `,
     ),
     about: createSectionRoute(
-        '/about',
+        pages.about,
         'О ритуальном агентстве в Хабаровске',
         inlineText`
-            Грань ДВ - ритуальное агентство в Хабаровске: организация похорон,
+            «Грань ДВ» — ритуальное агентство в Хабаровске: организация похорон,
             кремация, перевозка умерших и поддержка семьи на каждом этапе.
         `,
     ),
@@ -130,28 +108,7 @@ export const SITE_ROUTES = {
 
 export const getAbsoluteUrl = (path = '/') => new URL(path, SITE_URL).toString();
 
-const getRouteByPath = (path: string) =>
-    Object.values(SITE_ROUTES).find((route) => route.path === path);
-
-const getBreadcrumbItems = ({ path, title }: SiteRoute) => {
-    const segments = path.split('/').filter(Boolean);
-    const items = [{ name: 'Главная', path: '/' }];
-    let currentPath = '';
-
-    segments.forEach((segment) => {
-        currentPath = `${currentPath}/${segment}`;
-        const route = getRouteByPath(currentPath);
-
-        items.push({
-            name: route?.title ?? title,
-            path: currentPath,
-        });
-    });
-
-    return items;
-};
-
-export const createBreadcrumbJsonLd = (route: SiteRoute) => ({
+const createBreadcrumbJsonLd = (route: SiteRoute) => ({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: getBreadcrumbItems(route).map((item, index) => ({
@@ -162,7 +119,7 @@ export const createBreadcrumbJsonLd = (route: SiteRoute) => ({
     })),
 });
 
-export const createServiceJsonLd = (route: SiteRoute) => {
+const createServiceJsonLd = (route: SiteRoute) => {
     if (!route.offerPrice) return null;
 
     return {
@@ -171,8 +128,8 @@ export const createServiceJsonLd = (route: SiteRoute) => {
         '@id': `${getAbsoluteUrl(route.path)}#service`,
         name: route.title,
         description: route.description,
-        provider: { '@id': `${SITE_URL}/#funeral-home` },
-        areaServed: { '@type': 'City', name: SITE_ADDRESS_CITY },
+        provider: { '@id': `${getAbsoluteUrl()}#funeral-home` },
+        areaServed: { '@type': 'City', name: agency.address.city },
         offers: {
             '@type': 'Offer',
             price: route.offerPrice,
@@ -188,11 +145,25 @@ export const createPageJsonLd = (route: SiteRoute) =>
 
 export const createPageMetadata = ({ description, path, title }: SiteRoute): Metadata => {
     const url = getAbsoluteUrl(path);
-    const image = getAbsoluteUrl(SITE_OG_IMAGE);
+    const image = {
+        url: getAbsoluteUrl(SITE_OG_IMAGE),
+        alt: `${agency.name} — ритуальные услуги в Хабаровске`,
+    };
 
     return {
         title,
         description,
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+                'max-image-preview': 'large',
+                'max-snippet': -1,
+                'max-video-preview': -1,
+            },
+        },
         alternates: {
             canonical: url,
         },
@@ -200,15 +171,14 @@ export const createPageMetadata = ({ description, path, title }: SiteRoute): Met
             title,
             description,
             url,
-            siteName: SITE_NAME,
+            siteName: agency.name,
             locale: SITE_LOCALE,
             type: 'website',
             images: [
                 {
-                    url: image,
+                    ...image,
                     width: SITE_OG_IMAGE_WIDTH,
                     height: SITE_OG_IMAGE_HEIGHT,
-                    alt: SITE_NAME,
                 },
             ],
         },
@@ -216,48 +186,31 @@ export const createPageMetadata = ({ description, path, title }: SiteRoute): Met
             card: 'summary_large_image',
             title,
             description,
-            images: [
-                {
-                    url: image,
-                    alt: SITE_NAME,
-                },
-            ],
+            images: [image],
         },
     };
 };
 
 export const createRootMetadata = (): Metadata => ({
-    ...createPageMetadata(SITE_ROUTES.home),
     metadataBase: new URL(SITE_URL),
     title: {
-        default: SITE_ROUTES.home.title,
+        default: agency.name,
         template: TITLE_TEMPLATE,
     },
-    applicationName: SITE_NAME,
-    authors: [{ name: SITE_NAME, url: SITE_URL }],
-    creator: SITE_NAME,
-    publisher: SITE_NAME,
+    applicationName: agency.name,
+    authors: [{ name: agency.name, url: getAbsoluteUrl() }],
+    creator: agency.name,
+    publisher: agency.name,
     category: 'Ритуальные услуги',
     keywords: SITE_KEYWORDS,
-    robots: {
-        index: true,
-        follow: true,
-        googleBot: {
-            index: true,
-            follow: true,
-            'max-image-preview': 'large',
-            'max-snippet': -1,
-            'max-video-preview': -1,
-        },
-    },
 });
 
 export const createWebSiteJsonLd = () => ({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
-    name: SITE_NAME,
-    url: SITE_URL,
+    '@id': `${getAbsoluteUrl()}#website`,
+    name: agency.name,
+    url: getAbsoluteUrl(),
     description: SITE_DESCRIPTION,
     inLanguage: 'ru-RU',
 });
@@ -265,26 +218,27 @@ export const createWebSiteJsonLd = () => ({
 export const createFuneralHomeJsonLd = () => ({
     '@context': 'https://schema.org',
     '@type': 'FuneralHome',
-    '@id': `${SITE_URL}/#funeral-home`,
-    name: SITE_NAME,
-    url: SITE_URL,
+    '@id': `${getAbsoluteUrl()}#funeral-home`,
+    name: agency.name,
+    url: getAbsoluteUrl(),
     image: getAbsoluteUrl(SITE_OG_IMAGE),
-    telephone: SITE_PHONE,
-    email: SITE_EMAIL,
+    logo: getAbsoluteUrl('/mobile-logo.svg'),
+    telephone: agency.phone,
+    email: agency.email,
     description: SITE_DESCRIPTION,
     address: {
         '@type': 'PostalAddress',
-        streetAddress: SITE_ADDRESS_STREET,
-        addressLocality: SITE_ADDRESS_CITY,
-        addressRegion: SITE_ADDRESS_REGION,
-        addressCountry: SITE_ADDRESS_COUNTRY,
+        streetAddress: agency.address.street,
+        addressLocality: agency.address.city,
+        addressRegion: agency.address.region,
+        addressCountry: agency.address.country,
     },
     geo: {
         '@type': 'GeoCoordinates',
-        latitude: SITE_LATITUDE,
-        longitude: SITE_LONGITUDE,
+        latitude: agency.address.latitude,
+        longitude: agency.address.longitude,
     },
-    areaServed: { '@type': 'City', name: SITE_ADDRESS_CITY },
+    areaServed: { '@type': 'City', name: agency.address.city },
     openingHoursSpecification: [
         {
             '@type': 'OpeningHoursSpecification',
@@ -296,16 +250,11 @@ export const createFuneralHomeJsonLd = () => ({
     contactPoint: [
         {
             '@type': 'ContactPoint',
-            telephone: SITE_PHONE,
+            telephone: agency.phone,
             contactType: 'customer service',
-            areaServed: SITE_ADDRESS_COUNTRY,
+            areaServed: agency.address.country,
             availableLanguage: ['Russian'],
         },
     ],
-    sameAs: [SITE_2GIS_URL, SITE_YANDEX_MAPS_URL, SITE_TELEGRAM_URL, SITE_WHATSAPP_URL],
+    sameAs: [agency.twoGis, agency.yandexMaps, agency.telegram, agency.whatsapp],
 });
-
-export const stringifyJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
-
-export const createPageJsonLdString = (route: SiteRoute) =>
-    stringifyJsonLd(createPageJsonLd(route));

@@ -1,43 +1,31 @@
-'use client';
-
 import clsx from 'clsx';
 import Image from 'next/image';
 
 import { advantagesItems } from '@/d-shared/data/advantagesItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
 
 import s from './advantages.module.scss';
 
 const Advantages = () => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section className={clsx('section-wrapper', s['wrapper'])}>
             <div className={clsx('content-wrapper', 'content')}>
-                <div className={'header'}>
-                    <p>Преимущества</p>
-                    <h2>Почему выбирают именно нас</h2>
-                </div>
-                <ul
-                    className={s['items']}
-                    ref={listRef}
-                >
-                    {advantagesItems.map((item, index) => (
+                <h2 className={s['title']}>Почему выбирают именно нас</h2>
+                <ul className={s['items']}>
+                    {advantagesItems.map((item) => (
                         <li
                             className={s['item']}
-                            key={index}
+                            key={item.header}
                         >
                             <Image
-                                alt={item.img.alt}
+                                alt={''}
                                 height={60}
-                                src={item.img.src}
+                                src={item.icon}
                                 width={60}
                             />
-                            <div className={s['divider']} />
-                            <p>
-                                <span>{item.header}</span>
-                                {item.text}
-                            </p>
+                            <div>
+                                <h3>{item.header}</h3>
+                                <p>{item.text}</p>
+                            </div>
                         </li>
                     ))}
                 </ul>

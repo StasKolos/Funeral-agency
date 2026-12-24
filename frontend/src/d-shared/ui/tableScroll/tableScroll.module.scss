@@ -1,0 +1,49 @@
+.container {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@mixin thumb {
+  width: var(--thumb-width);
+  height: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pine);
+}
+
+.scrollbar:not([hidden]) {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: -14px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+
+  &::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 10px;
+    background: var(--rule);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    @include thumb;
+  }
+  &::-moz-range-track {
+    height: 10px;
+    border-radius: 10px;
+    background: var(--rule);
+  }
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+  & + .container {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

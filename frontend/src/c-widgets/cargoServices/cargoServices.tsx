@@ -1,18 +1,15 @@
-'use client';
-
 import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import CargoComparisonTable from '@/c-widgets/cargoComparisonTable/cargoComparisonTable';
-import { cargoItems, formatCargoOptionPrice } from '@/d-shared/data/cargoItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
+import { agency } from '@/d-shared/config/agency';
+import { cargoItems } from '@/d-shared/data/cargoItems';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './cargoServices.module.scss';
 
 const CargoServices = () => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section
             className={clsx('section-wrapper', s['wrapper'])}
@@ -23,10 +20,7 @@ const CargoServices = () => {
                     <p>Стоимость зависит от маршрута и вида транспорта</p>
                     <h2>Варианты перевозки умершего</h2>
                 </div>
-                <ul
-                    className={s['items']}
-                    ref={listRef}
-                >
+                <ul className={s['items']}>
                     {cargoItems.map((item) => (
                         <li
                             className={s['item']}
@@ -35,19 +29,16 @@ const CargoServices = () => {
                         >
                             <div className={s['item-header']}>
                                 <h3>{item.name}</h3>
-                                <p>{`От ${formatCargoOptionPrice(item.price)} ₽`}</p>
+                                <p>{`От ${formatPrice(item.price)} ₽`}</p>
                             </div>
                             <div className={s['item-content']}>
                                 <Image
                                     alt={item.image.alt}
                                     className={s['image']}
                                     height={item.image.height}
-                                    sizes={[
-                                        '(max-width: 400px) calc(100vw - 88px)',
-                                        '(max-width: 600px) calc(100vw - 128px)',
-                                        '(max-width: 1100px) calc(100vw - 144px)',
-                                        '420px',
-                                    ].join(', ')}
+                                    sizes={
+                                        '(max-width: 720px) 90vw, (max-width: 1466px) 29vw, 422px'
+                                    }
                                     src={item.image.src}
                                     width={item.image.width}
                                 />
@@ -72,7 +63,7 @@ const CargoServices = () => {
                             </div>
                             <Link
                                 className={s['button']}
-                                href={'tel:+79625873238'}
+                                href={agency.phoneLink}
                             >
                                 Заказать
                             </Link>

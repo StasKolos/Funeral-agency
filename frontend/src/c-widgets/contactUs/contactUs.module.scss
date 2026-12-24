@@ -1,57 +1,40 @@
+@use '@/d-shared/styles/elements';
 .wrapper {
-  background-color: #e4e4e4;
-  color: #000000;
+  background: var(--surface);
 }
-
 .info-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  font-size: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
 }
-
 .main-info {
-  text-align: center;
+  grid-column: 1/-1;
+  max-width: 70ch;
 }
-
 .phone-info,
-.address-info {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
+.address-info,
+.schedule-info {
+  border-top: 1px solid var(--brass);
+  padding-top: 24px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
   h3 {
-    font-size: 1em;
+    font-size: 1.25rem;
   }
-
   p {
-    font-style: italic;
+    color: var(--muted);
   }
 }
-
 .phone-link,
 .address-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
   a {
-    text-decoration: underline;
+    @include elements.link;
   }
 }
-
-.schedule-info {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
-  h3 {
-    font-size: 1em;
-  }
-
-  p {
-    &:last-child {
-      font-style: italic;
-    }
-  }
+.phone-link {
+  font-size: 1.25rem;
 }

@@ -2,12 +2,7 @@
 
 import { createContext, useContext } from 'react';
 
-export const MAX_CART_ITEM_QUANTITY = 99;
-
-export type CartItem = {
-    productId: number;
-    quantity: number;
-};
+import type { CartItem } from './cartItems';
 
 export type CartContextValue = {
     addItem: (productId: number, quantity?: number) => void;

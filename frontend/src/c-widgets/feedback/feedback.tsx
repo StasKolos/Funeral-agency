@@ -1,11 +1,12 @@
 import clsx from 'clsx';
-import Image from 'next/image';
 import Link from 'next/link';
+
+import { agency } from '@/d-shared/config/agency';
 
 import s from './feedback.module.scss';
 
-const Feedback = () => (
-    <section className={clsx('section-wrapper', s['wrapper'])}>
+const Feedback = ({ paper = false }: { paper?: boolean }) => (
+    <section className={clsx('section-wrapper', s['wrapper'], paper && s['paper'])}>
         <div className={clsx('content-wrapper', 'content')}>
             <div className={'header'}>
                 <p>Мы рядом 24 часа в сутки</p>
@@ -15,44 +16,31 @@ const Feedback = () => (
                 <p className={s['info']}>
                     Потеря близкого человека всегда приходит неожиданно, даже если казалось, что к
                     ней можно подготовиться. В первые минуты может наступить растерянность, шок или
-                    полная апатия - и это совершенно естественно.
+                    полная апатия — и это совершенно естественно.
                     <br />
-                    Главное - не оставаться один на один с горем. Попросите помощи у родных или
-                    друзей - тех, кто сможет взять на себя организационные вопросы в этот момент. А
+                    Главное — не оставаться один на один с горем. Попросите помощи у родных или
+                    друзей — тех, кто сможет взять на себя организационные вопросы в этот момент. А
                     мы поможем со всем остальным: организуем всё необходимое с деликатностью,
                     уважением и вниманием к вашим чувствам.
                 </p>
                 <div className={s['buttons-wrapper']}>
                     <div className={s['button-wrapper']}>
-                        <p>Напишите нам в WhatsApp.</p>
+                        <p>Напишите нам в WhatsApp</p>
                         <Link
                             aria-label={'Написать нам в WhatsApp'}
                             className={s['button']}
-                            href={'https://wa.me/79625873238?text=Здравствуйте%2C'}
+                            href={agency.whatsappChat}
                         >
-                            <Image
-                                alt={''}
-                                aria-hidden={true}
-                                height={30}
-                                src={'/tap-click-icon.svg'}
-                                width={30}
-                            />
                             Написать нам
                         </Link>
                     </div>
                     <div className={s['button-wrapper']}>
-                        <p>Позвоните нам.</p>
+                        <p>Позвоните нам</p>
                         <Link
                             className={s['button']}
-                            href={'tel:+79625873238'}
+                            href={agency.phoneLink}
                         >
-                            <Image
-                                alt={'Иконка клик по кнопке'}
-                                height={30}
-                                src={'/tap-click-icon.svg'}
-                                width={30}
-                            />
-                            +7 (962) 587-32-38
+                            {agency.phoneLabel}
                         </Link>
                     </div>
                 </div>

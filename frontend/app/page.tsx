@@ -1,16 +1,7 @@
-import MainPage from '@/b-pages/mainPage/mainPage';
-import { createPageJsonLdString, SITE_ROUTES } from '@/d-shared/seo/siteConfig';
+import type { Metadata } from 'next';
 
-const pageJsonLd = createPageJsonLdString(SITE_ROUTES.home);
+import { createPageMetadata, SITE_ROUTES } from '@/d-shared/seo/siteConfig';
 
-const Page = () => (
-    <>
-        <script
-            dangerouslySetInnerHTML={{ __html: pageJsonLd }}
-            type={'application/ld+json'}
-        />
-        <MainPage />
-    </>
-);
+export const metadata: Metadata = createPageMetadata(SITE_ROUTES.home);
 
-export default Page;
+export { default } from '@/b-pages/mainPage/mainPage';

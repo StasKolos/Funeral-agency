@@ -1,5 +1,6 @@
-import { Children, Fragment, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
+import type { PageLink } from '@/d-shared/config/navigation';
 import type { ReviewItem } from '@/d-shared/data/reviewsItems';
 
 import Feedback from '@/c-widgets/feedback/feedback';
@@ -9,46 +10,34 @@ import Reviews from '@/c-widgets/reviews/reviews';
 type PageContentProps = {
     children?: ReactNode;
     mainDescription?: string;
-    mainHeader?: string;
+    mainHeader: string;
+    page: PageLink;
     reviewItems?: ReviewItem[];
+    showLandscape?: boolean;
     showFeedback?: boolean;
     showReviews?: boolean;
 };
-
-const Divider = () => <div className={'divider'} />;
 
 const PageContent = ({
     children,
     mainDescription,
     mainHeader,
+    page,
     reviewItems,
+    showLandscape = false,
     showFeedback = true,
     showReviews = false,
 }: PageContentProps) => (
-    <div className={'page-container'}>
+    <div className={'page-container page-sections'}>
         <Main
             description={mainDescription}
             header={mainHeader}
+            page={page}
+            showLandscape={showLandscape}
         />
-        <Divider />
-        {Children.toArray(children).map((section, index) => (
-            <Fragment key={index}>
-                {section}
-                <Divider />
-            </Fragment>
-        ))}
-        {showFeedback && (
-            <>
-                <Feedback />
-                <Divider />
-            </>
-        )}
-        {showReviews && (
-            <>
-                <Reviews items={reviewItems} />
-                <Divider />
-            </>
-        )}
+        {children}
+        {showFeedback && <Feedback />}
+        {showReviews && <Reviews items={reviewItems} />}
     </div>
 );
 

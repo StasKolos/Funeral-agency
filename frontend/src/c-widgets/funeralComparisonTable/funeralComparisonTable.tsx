@@ -1,12 +1,14 @@
 import Link from 'next/link';
 
 import {
-    formatFuneralPackagePrice,
     funeralItems,
     type FuneralPackageComparison,
     type FuneralPackageComparisonValue,
 } from '@/d-shared/data/funeralItems';
 import { getProductCategoryPath } from '@/d-shared/products/productRoutes';
+import IncludedMark from '@/d-shared/ui/includedMark/includedMark';
+import TableScroll from '@/d-shared/ui/tableScroll/tableScroll';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './funeralComparisonTable.module.scss';
 
@@ -40,18 +42,18 @@ const comparisonRows: ComparisonRow[] = [
 
 const ComparisonValue = ({ value }: { value: FuneralPackageComparisonValue }) => {
     if (value === true) {
-        return (
-            <span
-                aria-label={'Входит в тариф'}
-                className={s['included']}
-            >
-                ✓
-            </span>
-        );
+        return <IncludedMark label={'Входит в тариф'} />;
     }
 
     if (value === false) {
-        return <span aria-label={'Не входит в тариф'}>-</span>;
+        return (
+            <span
+                aria-label={'Не входит в тариф'}
+                role={'img'}
+            >
+                —
+            </span>
+        );
     }
 
     return <>{value ?? 'Уточняется'}</>;
@@ -64,17 +66,14 @@ const FuneralComparisonTable = () => (
     >
         <h3 id={TITLE_ID}>Сравнение тарифов</h3>
         <p
-            className={s['scroll-hint']}
+            className={s['visually-hidden']}
             id={SCROLL_HINT_ID}
         >
             Проведите таблицу в сторону, чтобы увидеть все тарифы
         </p>
-        <div
-            aria-describedby={SCROLL_HINT_ID}
-            aria-labelledby={TITLE_ID}
-            className={s['scroll-container']}
-            role={'region'}
-            tabIndex={0}
+        <TableScroll
+            descriptionId={SCROLL_HINT_ID}
+            titleId={TITLE_ID}
         >
             <table className={s['table']}>
                 <caption className={s['visually-hidden']}>
@@ -97,9 +96,7 @@ const FuneralComparisonTable = () => (
                     <tr>
                         <th scope={'row'}>Стоимость</th>
                         {funeralItems.map((item) => (
-                            <td key={item.anchor}>
-                                {`От ${formatFuneralPackagePrice(item.price)} ₽`}
-                            </td>
+                            <td key={item.anchor}>{`От ${formatPrice(item.price)} ₽`}</td>
                         ))}
                     </tr>
                     {comparisonRows.map((row) => (
@@ -125,7 +122,7 @@ const FuneralComparisonTable = () => (
                     ))}
                 </tbody>
             </table>
-        </div>
+        </TableScroll>
     </section>
 );
 

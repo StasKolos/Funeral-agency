@@ -4,33 +4,26 @@ import { getCategories } from '@/d-shared/api/categories';
 import { getProductCategoryPath } from '@/d-shared/products/productRoutes';
 import { getAbsoluteUrl, SITE_ROUTES } from '@/d-shared/seo/siteConfig';
 
-const LAST_MODIFIED = new Date('2026-09-19');
-
 export const dynamic = 'force-dynamic';
 
-const getProductCategorySitemapItems = async (): Promise<MetadataRoute.Sitemap> => {
-    try {
-        const categories = await getCategories();
+const PRIORITY = { home: 1, section: 0.8, category: 0.7 };
 
-        return categories.map((category) => ({
-            url: getAbsoluteUrl(getProductCategoryPath(category.code)),
-            lastModified: LAST_MODIFIED,
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
+    const categories = await getCategories().catch(() => []);
+    const categoryPaths = new Set(categories.map(({ code }) => getProductCategoryPath(code)));
+
+    return [
+        ...Object.values(SITE_ROUTES).map(({ path }) => ({
+            url: getAbsoluteUrl(path),
             changeFrequency: 'weekly' as const,
-            priority: 0.7,
-        }));
-    } catch {
-        return [];
-    }
+            priority: path === '/' ? PRIORITY.home : PRIORITY.section,
+        })),
+        ...Array.from(categoryPaths, (path) => ({
+            url: getAbsoluteUrl(path),
+            changeFrequency: 'weekly' as const,
+            priority: PRIORITY.category,
+        })),
+    ];
 };
-
-const sitemap = async (): Promise<MetadataRoute.Sitemap> => [
-    ...Object.values(SITE_ROUTES).map(({ changeFrequency, path, priority }) => ({
-        url: getAbsoluteUrl(path),
-        lastModified: LAST_MODIFIED,
-        changeFrequency,
-        priority,
-    })),
-    ...(await getProductCategorySitemapItems()),
-];
 
 export default sitemap;

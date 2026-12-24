@@ -1,6 +1,6 @@
 import eslint from '@ws-serenity/eslint';
 
-const configFileGlobs = ['*.config.{js,mjs,cjs}', 'eslint.config.mjs'];
+const configFileGlobs = ['*.config.{js,mjs,cjs}'];
 const nodeGlobals = {
     Buffer: 'readonly',
     console: 'readonly',
@@ -27,12 +27,6 @@ export default [
         files: ['src/**/*.ts', ...configFileGlobs],
         languageOptions: {
             globals: nodeGlobals,
-        },
-    },
-    {
-        files: ['src/main.ts'],
-        rules: {
-            'no-magic-numbers': ['warn', { ignore: [-1, 0, 1, 2, 100, 3001] }],
         },
     },
     {

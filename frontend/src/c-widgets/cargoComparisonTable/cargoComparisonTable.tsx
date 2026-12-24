@@ -1,9 +1,11 @@
 import {
     cargoItems,
-    formatCargoOptionPrice,
     type CargoOptionComparison,
     type CargoOptionComparisonValue,
 } from '@/d-shared/data/cargoItems';
+import IncludedMark from '@/d-shared/ui/includedMark/includedMark';
+import TableScroll from '@/d-shared/ui/tableScroll/tableScroll';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './cargoComparisonTable.module.scss';
 
@@ -30,18 +32,18 @@ const comparisonRows: ComparisonRow[] = [
 
 const ComparisonValue = ({ value }: { value: CargoOptionComparisonValue }) => {
     if (value === true) {
-        return (
-            <span
-                aria-label={'Входит в услугу'}
-                className={s['included']}
-            >
-                ✓
-            </span>
-        );
+        return <IncludedMark label={'Входит в услугу'} />;
     }
 
     if (value === false) {
-        return <span aria-label={'Не требуется или не применяется'}>-</span>;
+        return (
+            <span
+                aria-label={'Не требуется или не применяется'}
+                role={'img'}
+            >
+                —
+            </span>
+        );
     }
 
     return <>{value ?? 'Уточняется'}</>;
@@ -57,21 +59,18 @@ const CargoComparisonTable = () => (
             className={s['description']}
             id={'cargo-comparison-description'}
         >
-            Точный состав услуги зависит от маршрута и требований выбранного перевозчика.
-            Все обязательные расходы заранее включим в итоговую смету.
+            Точный состав услуги зависит от маршрута и требований выбранного перевозчика. Все
+            обязательные расходы заранее включим в итоговую смету.
         </p>
         <p
-            className={s['scroll-hint']}
+            className={s['visually-hidden']}
             id={SCROLL_HINT_ID}
         >
             Прокрутите таблицу в сторону, чтобы увидеть все варианты
         </p>
-        <div
-            aria-describedby={`cargo-comparison-description ${SCROLL_HINT_ID}`}
-            aria-labelledby={TITLE_ID}
-            className={s['scroll-container']}
-            role={'region'}
-            tabIndex={0}
+        <TableScroll
+            descriptionId={`cargo-comparison-description ${SCROLL_HINT_ID}`}
+            titleId={TITLE_ID}
         >
             <table className={s['table']}>
                 <caption className={s['visually-hidden']}>
@@ -94,9 +93,7 @@ const CargoComparisonTable = () => (
                     <tr>
                         <th scope={'row'}>Стоимость</th>
                         {cargoItems.map((item) => (
-                            <td key={item.anchor}>
-                                {`От ${formatCargoOptionPrice(item.price)} ₽`}
-                            </td>
+                            <td key={item.anchor}>{`От ${formatPrice(item.price)} ₽`}</td>
                         ))}
                     </tr>
                     {comparisonRows.map((row) => (
@@ -111,7 +108,7 @@ const CargoComparisonTable = () => (
                     ))}
                 </tbody>
             </table>
-        </div>
+        </TableScroll>
     </section>
 );
 

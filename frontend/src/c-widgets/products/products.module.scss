@@ -1,75 +1,36 @@
+@use '@/d-shared/styles/catalog';
 .wrapper {
-  background-color: #e4e4e4;
-  color: #000000;
+  background: var(--stone);
 }
-
 .items {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
-
-  @media (max-width: 1400px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (max-width: 850px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 570px) {
-    grid-template-columns: 1fr;
-  }
+  @include catalog.grid;
 }
-
 .coffin-items {
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
 }
-
 .pagination {
   display: flex;
-  justify-content: center;
+  font-variant-numeric: tabular-nums;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 0 0;
+  justify-content: center;
+  gap: clamp(2px, 1vw, 8px);
 }
-
 .pagination-button {
-  width: 36px;
-  height: 36px;
-  border: 1px solid #9f9f9f;
-  border-radius: 6px;
-  color: #000000;
-  background-color: #ffffff;
-  font-size: 0.9rem;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-
+  display: grid;
+  place-items: center;
+  flex: 0 1 44px;
+  min-width: 24px;
+  height: 44px;
+  padding: 0;
+  font-size: clamp(0.875rem, 3.8vw, 1rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
   &:hover:not(:disabled) {
-    border-color: #000000;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+    border-color: var(--pine);
   }
 }
-
 .pagination-button-active {
-  border-color: #000000;
-  color: #ffffff;
-  background-color: #000000;
-
-  &:hover:not(:disabled) {
-    color: #000000;
-    background-color: #ffffff;
-  }
+  color: var(--paper);
+  background: var(--pine);
+  border-color: var(--pine);
 }

@@ -1,187 +1,67 @@
+@use '@/d-shared/styles/catalog';
+@use '@/d-shared/styles/elements';
 .item {
-  position: relative;
-  padding: 20px;
+  @include catalog.card;
+}
+.gallery-button {
+  display: grid;
+  place-items: center;
+  order: -1;
   width: 100%;
-  min-width: 224px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  align-self: stretch;
-  justify-content: space-between;
-  gap: 12px;
-  background-color: #ffffff;
-  border: 2px solid #000000;
-  box-shadow:
-    0px 2px 4px -2px #0000001a,
-    0px 4px 6px -1px #0000001a;
-  color: #000000;
-  text-align: center;
-  transition: transform 0.3s ease;
-
-  &:hover {
-    transform: translateY(-3%);
-  }
-
-  h3 {
-    height: 50px;
-  }
+  cursor: zoom-in;
 }
-
-.skeleton-item {
-  cursor: default;
-  pointer-events: none;
-
-  &:hover {
-    transform: none;
-  }
-}
-
-.skeleton-title {
-  width: 120px;
-  height: 20px;
-  border-radius: 4px;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(228, 228, 228, 0.9),
-      rgba(255, 255, 255, 0.95),
-      rgba(228, 228, 228, 0.9)
-    ),
-    #e4e4e4;
-  background-size: 220% 100%;
-  animation: product-skeleton-shimmer 1.2s ease-in-out infinite;
-}
-
+.image-wrapper,
 .skeleton-image-wrapper {
-  width: 150px;
+  display: block;
+  width: min(100%, 160px);
   height: 200px;
 }
-
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.coffin-item {
+  .image-wrapper,
+  .skeleton-image-wrapper {
+    width: min(100%, 240px);
+    height: 164px;
+  }
+}
+.price {
+  @include catalog.price;
+  margin-top: auto;
+}
+.add-to-cart-button {
+  @include elements.button;
+  width: 100%;
+}
+.skeleton-item {
+  pointer-events: none;
+}
+.skeleton-title,
+.skeleton-image,
+.skeleton-price,
+.skeleton-button {
+  @include catalog.placeholder;
+}
+.skeleton-title {
+  width: 70%;
+  height: 24px;
+}
+.skeleton-image-wrapper {
+  order: -1;
+}
 .skeleton-image {
   width: 100%;
   height: 100%;
-  display: block;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(228, 228, 228, 0.9),
-      rgba(255, 255, 255, 0.95),
-      rgba(228, 228, 228, 0.9)
-    ),
-    #e4e4e4;
-  background-size: 220% 100%;
-  animation: product-skeleton-shimmer 1.2s ease-in-out infinite;
 }
-
 .skeleton-price {
-  width: 80px;
-  height: 22px;
-  border-radius: 4px;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(228, 228, 228, 0.9),
-      rgba(255, 255, 255, 0.95),
-      rgba(228, 228, 228, 0.9)
-    ),
-    #e4e4e4;
-  background-size: 220% 100%;
-  animation: product-skeleton-shimmer 1.2s ease-in-out infinite;
+  width: 40%;
+  height: 28px;
+  margin-top: auto;
 }
-
 .skeleton-button {
   width: 100%;
-  height: 50px;
-  background:
-    linear-gradient(90deg, rgba(32, 32, 32, 0.9), rgba(80, 80, 80, 0.95), rgba(32, 32, 32, 0.9)),
-    #202020;
-  background-size: 220% 100%;
-  animation: product-skeleton-shimmer 1.2s ease-in-out infinite;
-}
-
-.gallery-button {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  color: inherit;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 3px solid #000000;
-    outline-offset: 4px;
-  }
-}
-
-.image-wrapper {
-  padding: 10px 0;
-  border-top: 1px solid #000000;
-  border-bottom: 1px solid #000000;
-  background-color: #ffffff;
-}
-
-.image {
-  object-fit: contain;
-}
-
-.coffin-item {
-  width: 100%;
-
-  .image-wrapper,
-  .image {
-    width: 200px;
-  }
-
-  .image {
-    height: 150px;
-  }
-
-  .skeleton-image-wrapper {
-    width: 200px;
-    height: 150px;
-  }
-}
-
-.price {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.add-to-cart-button {
-  padding: 14px 20px;
-  width: 100%;
-  border: 2px solid #000000;
-  color: #ffffff;
-  background-color: #000000;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
-
-  &:hover {
-    color: #000000;
-    background-color: #ffffff;
-  }
-
-  &:active {
-    transform: scale(0.96);
-  }
-
-  &:focus-visible {
-    outline: 3px solid #000000;
-    outline-offset: 3px;
-  }
-}
-
-@keyframes product-skeleton-shimmer {
-  0% {
-    background-position: 120% 0;
-  }
-
-  100% {
-    background-position: -120% 0;
-  }
+  height: 48px;
 }

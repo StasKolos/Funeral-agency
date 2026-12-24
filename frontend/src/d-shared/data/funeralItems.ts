@@ -29,11 +29,6 @@ export type FuneralPackage = {
     };
 };
 
-const priceFormatter = new Intl.NumberFormat('ru-RU');
-
-export const formatFuneralPackagePrice = (price: number) =>
-    priceFormatter.format(price).replaceAll('\u00a0', ' ').replaceAll('\u202f', ' ');
-
 const funeralPackages = {
     economy: {
         anchor: 'Economy',

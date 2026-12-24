@@ -4,6 +4,8 @@ import {
     type CremationOptionComparison,
     type CremationOptionComparisonValue,
 } from '@/d-shared/data/cremationItems';
+import IncludedMark from '@/d-shared/ui/includedMark/includedMark';
+import TableScroll from '@/d-shared/ui/tableScroll/tableScroll';
 
 import s from './cremationComparisonTable.module.scss';
 
@@ -30,18 +32,18 @@ const comparisonRows: ComparisonRow[] = [
 
 const ComparisonValue = ({ value }: { value: CremationOptionComparisonValue }) => {
     if (value === true) {
-        return (
-            <span
-                aria-label={'Входит в вариант'}
-                className={s['included']}
-            >
-                ✓
-            </span>
-        );
+        return <IncludedMark label={'Входит в вариант'} />;
     }
 
     if (value === false) {
-        return <span aria-label={'Не входит в вариант'}>-</span>;
+        return (
+            <span
+                aria-label={'Не входит в вариант'}
+                role={'img'}
+            >
+                —
+            </span>
+        );
     }
 
     return <>{value ?? 'Уточняется'}</>;
@@ -54,17 +56,14 @@ const CremationComparisonTable = () => (
     >
         <h3 id={TITLE_ID}>Сравнение вариантов кремации</h3>
         <p
-            className={s['scroll-hint']}
+            className={s['visually-hidden']}
             id={SCROLL_HINT_ID}
         >
             Прокрутите таблицу в сторону, чтобы увидеть оба варианта
         </p>
-        <div
-            aria-describedby={SCROLL_HINT_ID}
-            aria-labelledby={TITLE_ID}
-            className={s['scroll-container']}
-            role={'region'}
-            tabIndex={0}
+        <TableScroll
+            descriptionId={SCROLL_HINT_ID}
+            titleId={TITLE_ID}
         >
             <table className={s['table']}>
                 <caption className={s['visually-hidden']}>
@@ -102,7 +101,7 @@ const CremationComparisonTable = () => (
                     ))}
                 </tbody>
             </table>
-        </div>
+        </TableScroll>
     </section>
 );
 

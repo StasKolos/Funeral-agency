@@ -4,55 +4,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { z } from 'zod';
 
 import { createOrder, type CreateOrderPayload, type OrderItemPayload } from '@/d-shared/api/orders';
 
 import s from '../cart.module.scss';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^[\d\s()+-]+$/;
-const MAX_EMAIL_LENGTH = 254;
-const MAX_NAME_LENGTH = 100;
-const MAX_PHONE_DIGITS = 15;
-const MAX_PHONE_LENGTH = 40;
-const MIN_PHONE_DIGITS = 7;
-
-const orderFormSchema = z.object({
-    email: z
-        .string()
-        .trim()
-        .max(MAX_EMAIL_LENGTH, 'Электронная почта указана неверно')
-        .refine((email) => email.length === 0 || EMAIL_PATTERN.test(email), {
-            message: 'Электронная почта указана неверно',
-        }),
-    name: z
-        .string()
-        .trim()
-        .min(1, 'Введите имя')
-        .max(MAX_NAME_LENGTH, `Имя не должно быть длиннее ${MAX_NAME_LENGTH} символов`),
-    phone: z
-        .string()
-        .trim()
-        .min(1, 'Введите номер телефона')
-        .max(MAX_PHONE_LENGTH, 'Номер телефона указан неверно')
-        .refine(
-            (phone) => {
-                const digitsCount = phone.replace(/\D/g, '').length;
-
-                return (
-                    PHONE_PATTERN.test(phone) &&
-                    digitsCount >= MIN_PHONE_DIGITS &&
-                    digitsCount <= MAX_PHONE_DIGITS
-                );
-            },
-            {
-                message: 'Номер телефона указан неверно',
-            },
-        ),
-});
-
-type OrderFormData = z.infer<typeof orderFormSchema>;
+import { type OrderFormData, orderFormSchema } from './orderFormSchema';
 
 type OrderFormProps = {
     hasUnavailableItems: boolean;

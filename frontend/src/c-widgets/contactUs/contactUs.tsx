@@ -1,6 +1,7 @@
 import clsx from 'clsx';
-import Image from 'next/image';
 import Link from 'next/link';
+
+import { agency } from '@/d-shared/config/agency';
 
 import s from './contactUs.module.scss';
 
@@ -24,13 +25,7 @@ const ContactUs = () => (
                 <div className={s['phone-info']}>
                     <h3>Телефон для экстренных вызовов и консультаций:</h3>
                     <div className={s['phone-link']}>
-                        <Link href={'tel:+79625873238'}>+7(962)587-32-38</Link>
-                        <Image
-                            alt={'Иконка клик по кнопке'}
-                            height={30}
-                            src={'/tap-click-icon.svg'}
-                            width={30}
-                        />
+                        <Link href={agency.phoneLink}>{agency.phoneLabel}</Link>
                     </div>
                     <p>
                         По этому номеру вы можете получить бесплатную консультацию, вызвать нашего
@@ -40,13 +35,13 @@ const ContactUs = () => (
                 <div className={s['address-info']}>
                     <h3>Наш адрес для личного визита:</h3>
                     <div className={s['address-link']}>
-                        <Link href={'#Footer'}>город Хабаровск, улица Карла Маркса, дом 176</Link>
-                        <Image
-                            alt={'Иконка клик по кнопке'}
-                            height={30}
-                            src={'/tap-click-icon.svg'}
-                            width={30}
-                        />
+                        <Link
+                            href={agency.twoGis}
+                            rel={'noopener noreferrer'}
+                            target={'_blank'}
+                        >
+                            {`город ${agency.address.city}, ${agency.address.street}`}
+                        </Link>
                     </div>
                     <p>
                         Если вам нужно встретиться с нашим менеджером лично, чтобы обсудить все

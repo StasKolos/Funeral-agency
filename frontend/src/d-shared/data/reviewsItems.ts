@@ -1,5 +1,8 @@
 /* eslint-disable max-lines */
 
+import { agency } from '@/d-shared/config/agency';
+import { getCanonicalProductCategoryCode } from '@/d-shared/products/productRoutes';
+
 const reviewText = (strings: TemplateStringsArray) =>
     String.raw({ raw: strings.raw })
         .replace(/\r?\n\s*/g, ' ')
@@ -29,8 +32,8 @@ export type ReviewItem = {
 
 export const reviewsSummary = {
     rating: '5,0',
-    count: '31 отзыв',
-    sourceUrl: 'https://2gis.ru/khabarovsk/firm/70000001101924571/tab/reviews',
+    count: '42 оценки',
+    sourceUrl: `${agency.twoGis}/tab/reviews`,
 };
 
 export const reviewsItems: ReviewItem[] = [
@@ -296,15 +299,12 @@ const cargoSpecificReviewsItems = reviewsItems.filter((review) =>
     review.services?.includes('cargo'),
 );
 
-export const cremationReviewsItems = [
-    ...cremationSpecificReviewsItems,
-    ...generalReviewsItems,
-];
+export const cremationReviewsItems = [...cremationSpecificReviewsItems, ...generalReviewsItems];
 
-export const cargoReviewsItems = [
-    ...cargoSpecificReviewsItems,
-    ...generalReviewsItems,
-].slice(0, SERVICE_REVIEWS_LIMIT);
+export const cargoReviewsItems = [...cargoSpecificReviewsItems, ...generalReviewsItems].slice(
+    0,
+    SERVICE_REVIEWS_LIMIT,
+);
 
 export const graveImprovementReviewsItems = [
     ...graveImprovementSpecificReviewsItems,
@@ -328,11 +328,8 @@ const PRODUCT_SPECIFIC_REVIEW_SERVICES: Partial<Record<string, ReviewService>> =
     WREATHS: 'product-wreaths',
 };
 
-const normalizeProductCategoryCode = (categoryCode: string) =>
-    categoryCode.toUpperCase().replace(/-/g, '_');
-
 export const getProductCategoryReviews = (categoryCode: string) => {
-    const normalizedCategoryCode = normalizeProductCategoryCode(categoryCode);
+    const normalizedCategoryCode = getCanonicalProductCategoryCode(categoryCode);
     const productSpecificService = PRODUCT_SPECIFIC_REVIEW_SERVICES[normalizedCategoryCode];
     const relatedService = GRAVE_IMPROVEMENT_PRODUCT_CODES.has(normalizedCategoryCode)
         ? 'grave-improvement'

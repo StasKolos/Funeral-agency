@@ -2,41 +2,26 @@ export const advantagesItems = [
     {
         header: 'Более 10 лет опыта',
         text: 'гарантия надежности и профессионализма',
-        img: {
-            src: '/advantages-1.svg',
-            alt: 'Иконка медаль',
-        },
+        icon: '/advantages-1.svg',
     },
     {
         header: 'Фиксированные цены',
         text: 'без скрытых доплат и наценок',
-        img: {
-            src: '/advantages-2.svg',
-            alt: 'Иконка монеты',
-        },
+        icon: '/advantages-2.svg',
     },
     {
         header: 'Круглосуточная поддержка',
         text: 'помощь 24/7, даже в выходные и праздники',
-        img: {
-            src: '/advantages-3.svg',
-            alt: 'Иконка телефон',
-        },
+        icon: '/advantages-3.svg',
     },
     {
         header: 'Юридическое сопровождение',
         text: 'помощь в оформлении документов',
-        img: {
-            src: '/advantages-4.svg',
-            alt: 'Иконка документ',
-        },
+        icon: '/advantages-4.svg',
     },
     {
         header: 'Собственное изготовление',
         text: 'изготавливаем ритуальные товары по индивидуальному проекту и пожеланиям заказчика',
-        img: {
-            src: '/advantages-5.svg',
-            alt: 'Иконка рукопожатие',
-        },
+        icon: '/advantages-5.svg',
     },
 ];

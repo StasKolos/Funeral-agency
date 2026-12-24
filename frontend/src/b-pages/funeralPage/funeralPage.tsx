@@ -2,6 +2,7 @@ import Faq from '@/c-widgets/faq/faq';
 import FuneralServices from '@/c-widgets/funeralServices/funeralServices';
 import PageContent from '@/c-widgets/pageContent/pageContent';
 import ServiceDetails from '@/c-widgets/serviceDetails/serviceDetails';
+import { pages } from '@/d-shared/config/navigation';
 import { funeralFaqItems } from '@/d-shared/data/faqItems';
 import { funeralReviewsItems } from '@/d-shared/data/reviewsItems';
 import { serviceDetailsItems } from '@/d-shared/data/serviceDetailsItems';
@@ -16,12 +17,16 @@ const FuneralPage = () => (
     <PageContent
         mainDescription={MAIN_DESCRIPTION}
         mainHeader={'Сколько стоят похороны и захоронение на кладбище в Хабаровске'}
+        page={pages.funeral}
         reviewItems={funeralReviewsItems}
         showReviews={true}
     >
         <ServiceDetails details={serviceDetailsItems.funeral} />
         <FuneralServices />
-        <Faq items={funeralFaqItems} />
+        <Faq
+            items={funeralFaqItems}
+            surface
+        />
     </PageContent>
 );
 

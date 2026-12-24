@@ -4,8 +4,6 @@ import type { ProductCategory } from './types';
 
 import { getApiBaseUrl } from './apiConfig';
 
-export const categoriesQueryKey = ['categories'] as const;
-
 export const getCategories = async () => {
     try {
         const response = await axios.get<ProductCategory[]>(`${getApiBaseUrl()}/categories`);

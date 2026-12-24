@@ -32,11 +32,7 @@ export type CargoOption = {
     price: number;
 };
 
-const priceFormatter = new Intl.NumberFormat('ru-RU');
 const toText = (parts: string[]) => parts.join(' ');
-
-export const formatCargoOptionPrice = (price: number) =>
-    priceFormatter.format(price).replaceAll('\u00a0', ' ').replaceAll('\u202f', ' ');
 
 export const cargoItems: CargoOption[] = [
     {

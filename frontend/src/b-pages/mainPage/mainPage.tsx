@@ -1,5 +1,4 @@
 import Advantages from '@/c-widgets/advantages/advantages';
-import Banner from '@/c-widgets/banner/banner';
 import Examples from '@/c-widgets/examples/examples';
 import Faq from '@/c-widgets/faq/faq';
 import Feedback from '@/c-widgets/feedback/feedback';
@@ -8,20 +7,22 @@ import PageContent from '@/c-widgets/pageContent/pageContent';
 import Reviews from '@/c-widgets/reviews/reviews';
 import Services from '@/c-widgets/services/services';
 import Steps from '@/c-widgets/steps/steps';
+import { pages } from '@/d-shared/config/navigation';
 
 const MainPage = () => (
     <PageContent
         mainHeader={'Ритуальные услуги в Хабаровске'}
+        page={pages.home}
         showFeedback={false}
+        showLandscape={true}
     >
-        <Banner />
         <Advantages />
         <Steps />
         <Services />
-        <Feedback />
+        <Feedback paper />
         <Examples />
         <Faq />
-        <Reviews />
+        <Reviews highlighted />
         <Law />
     </PageContent>
 );

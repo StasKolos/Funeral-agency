@@ -9,11 +9,11 @@ import { ToastContainer } from 'react-toastify';
 import CartProvider from '@/a-app/providers/cartProvider';
 import QueryProvider from '@/a-app/providers/queryProvider';
 import ContentLayout from '@/c-widgets/contentLayout/contentLayout';
+import JsonLd from '@/d-shared/seo/jsonLd';
 import {
     createFuneralHomeJsonLd,
     createRootMetadata,
     createWebSiteJsonLd,
-    stringifyJsonLd,
 } from '@/d-shared/seo/siteConfig';
 
 import './style.scss';
@@ -21,10 +21,10 @@ import './style.scss';
 export const metadata: Metadata = createRootMetadata();
 export const viewport: Viewport = {
     colorScheme: 'light',
+    themeColor: '#121412',
 };
 
-const funeralHomeJsonLd = stringifyJsonLd(createFuneralHomeJsonLd());
-const webSiteJsonLd = stringifyJsonLd(createWebSiteJsonLd());
+const siteJsonLd = [createWebSiteJsonLd(), createFuneralHomeJsonLd()];
 const googleTagId = 'G-CGW3F0KX93';
 const googleTagScriptUrl = `https://www.googletagmanager.com/gtag/js?id=${googleTagId}`;
 const googleTagCounter = `
@@ -105,22 +105,14 @@ const RootLayout = ({ children }: PropsWithChildren) => (
                     `,
                 }}
             />
-            <script
-                dangerouslySetInnerHTML={{ __html: webSiteJsonLd }}
-                type={'application/ld+json'}
-            />
-            <script
-                dangerouslySetInnerHTML={{ __html: funeralHomeJsonLd }}
-                type={'application/ld+json'}
-            />
+            <JsonLd data={siteJsonLd} />
             <SpeedInsights />
             <ToastContainer
-                autoClose={5000}
+                aria-label={'Уведомления'}
+                className={'notifications'}
                 closeButton={false}
-                closeOnClick={false}
                 draggable={true}
                 hideProgressBar={true}
-                newestOnTop={false}
                 position={'bottom-right'}
             />
             <QueryProvider>

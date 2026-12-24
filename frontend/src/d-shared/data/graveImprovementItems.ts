@@ -12,11 +12,7 @@ export type GraveImprovementService = {
     price: number;
 };
 
-const priceFormatter = new Intl.NumberFormat('ru-RU');
 const toText = (parts: string[]) => parts.join(' ');
-
-export const formatGraveImprovementPrice = (price: number) =>
-    priceFormatter.format(price).replaceAll('\u00a0', ' ').replaceAll('\u202f', ' ');
 
 export const graveImprovementItems: GraveImprovementService[] = [
     {

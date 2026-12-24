@@ -1,3 +1,5 @@
+import { formatPrice } from '@/d-shared/utils/formatPrice';
+
 export type CremationOptionAnchor = 'Free' | 'Paid';
 
 export type CremationOptionDetails = {
@@ -61,15 +63,8 @@ export const cremationOptionDetails = {
     },
 };
 
-const priceFormatter = new Intl.NumberFormat('ru-RU');
-
 export const formatCremationOptionPrice = ({ price }: CremationOption) =>
-    price === 0
-        ? 'При наличии оснований - 0 ₽'
-        : `От ${priceFormatter
-              .format(price)
-              .replaceAll('\u00a0', ' ')
-              .replaceAll('\u202f', ' ')} ₽`;
+    price === 0 ? 'При наличии оснований - 0 ₽' : `От ${formatPrice(price)} ₽`;
 
 export const cremationItems = [
     {

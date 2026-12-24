@@ -1,5 +1,8 @@
 import axios from 'axios';
 
+import { agency } from '@/d-shared/config/agency';
+import { inlineText } from '@/d-shared/utils/inlineText';
+
 import { getApiBaseUrl } from './apiConfig';
 
 export type OrderItemPayload = {
@@ -22,8 +25,10 @@ type ApiErrorResponse = {
     message?: string | string[];
 };
 
-const DEFAULT_ORDER_ERROR_MESSAGE =
-    'Не удалось оформить заказ. Попробуйте ещё раз или позвоните нам по номеру +7 (962) 587-32-38';
+const DEFAULT_ORDER_ERROR_MESSAGE = inlineText`
+    Не удалось оформить заказ. Попробуйте ещё раз или позвоните нам по номеру
+    ${agency.phoneInText}
+`;
 
 const getApiErrorMessage = (error: unknown) => {
     if (!axios.isAxiosError<ApiErrorResponse>(error)) {

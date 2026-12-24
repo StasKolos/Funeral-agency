@@ -1,41 +1,23 @@
+@use '@/d-shared/styles/elements';
 .wrapper {
-  background-color: #e4e4e4;
-  color: #000000;
+  background: var(--paper);
+  h2 {
+    font-size: clamp(1.625rem, 2.7vw, 2.375rem);
+    max-width: 52ch;
+  }
 }
-
 .info {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  font-size: 1.25rem;
-
-  ul,
-  li {
-    list-style: disc;
-
-    @media (max-width: 600px) {
-      list-style: none;
-    }
-  }
-
+  display: grid;
+  gap: 24px;
   h3 {
-    text-align: center;
+    font-size: 1.125rem;
   }
 }
-
 .info-items {
-  display: grid;
+  @include elements.list;
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 20px 40px;
-  align-self: center;
-
+  column-gap: 40px;
   @media (max-width: 600px) {
-    grid-template-columns: repeat(1, 1fr);
-    grid-template-rows: repeat(6, 1fr);
-    gap: 10px;
-    align-self: center;
-    text-align: center;
-    text-decoration: underline;
+    grid-template-columns: 1fr;
   }
 }

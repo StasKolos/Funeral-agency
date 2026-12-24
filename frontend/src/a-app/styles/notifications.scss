@@ -1,0 +1,47 @@
+.notifications.Toastify__toast-container {
+  --toastify-font-family: var(--font-body), Arial, sans-serif;
+  --toastify-color-light: var(--pine);
+  --toastify-text-color-light: var(--paper);
+  --toastify-icon-color-success: var(--gold);
+  --toastify-icon-color-error: var(--surface);
+  --toastify-toast-padding: 14px 20px;
+  --toastify-toast-shadow: 0 4px 18px rgb(18 20 18 / 16%);
+
+  inset: auto var(--toastify-toast-right) var(--toastify-toast-bottom) auto;
+  width: min(360px, 100% - var(--toastify-toast-left) - var(--toastify-toast-right));
+  gap: 8px;
+
+  .Toastify__toast {
+    width: 100%;
+    margin: 0;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .Toastify__toast--error {
+    --toastify-color-light: var(--error);
+    --toastify-text-color-light: var(--surface);
+  }
+  .Toastify__toast-icon {
+    margin-inline-end: 14px;
+    animation: none;
+  }
+  .Toastify__bounce-enter--bottom-right {
+    animation: notify var(--ease) both;
+  }
+  .Toastify__bounce-exit--bottom-right {
+    animation: notify var(--ease) reverse both;
+  }
+}
+
+@keyframes notify {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

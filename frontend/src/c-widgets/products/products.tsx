@@ -8,7 +8,6 @@ import { toast } from 'react-toastify';
 
 import type { PaginatedResponse, Product, ProductCategory } from '@/d-shared/api/types';
 
-import { categoriesQueryKey, getCategories } from '@/d-shared/api/categories';
 import { getProducts, getProductsQueryKey } from '@/d-shared/api/products';
 import { useCart } from '@/d-shared/cart/cartContext';
 import { getProductCategoryPath, PRODUCTS_PAGE_SIZE } from '@/d-shared/products/productRoutes';
@@ -19,13 +18,11 @@ import s from './products.module.scss';
 import ProductSkeletonCard from './productSkeletonCard';
 
 const COFFIN_CATEGORY_CODE = 'COFFIN';
-const SKELETON_ITEMS_COUNT = PRODUCTS_PAGE_SIZE;
+const skeletonItems = Array.from({ length: PRODUCTS_PAGE_SIZE }, (_, index) => index);
 
 export type ProductsProps = {
-    fixedCategory?: ProductCategory | undefined;
-    initialCategories?: ProductCategory[] | undefined;
+    category: ProductCategory;
     initialProductsResponse?: PaginatedResponse<Product> | undefined;
-    initialSelectedCategory?: string | undefined;
 };
 
 const getPaginationItems = (currentPage: number, totalPages: number) => {
@@ -36,58 +33,47 @@ const getPaginationItems = (currentPage: number, totalPages: number) => {
         .sort((firstPage, secondPage) => firstPage - secondPage);
 };
 
-const Products = ({
-    fixedCategory,
-    initialCategories,
-    initialProductsResponse,
-    initialSelectedCategory = '',
-}: ProductsProps) => {
+const PageArrow = ({ back, double }: { back?: boolean; double?: boolean }) => (
+    <svg
+        aria-hidden={true}
+        fill={'none'}
+        height={18}
+        stroke={'currentColor'}
+        strokeLinecap={'round'}
+        strokeLinejoin={'round'}
+        strokeWidth={1.75}
+        viewBox={'0 0 24 24'}
+        width={18}
+    >
+        <path
+            d={double ? 'M5 6l6 6-6 6M13 6l6 6-6 6' : 'M9 6l6 6-6 6'}
+            transform={back ? 'rotate(180 12 12)' : undefined}
+        />
+    </svg>
+);
+
+const Products = ({ category, initialProductsResponse }: ProductsProps) => {
     const router = useRouter();
     const { addItem } = useCart();
-
     const [currentPage, setCurrentPage] = useState(1);
-    const isFixedCategory = Boolean(fixedCategory);
-
-    const {
-        data: categories = [],
-        isError: isCategoriesError,
-        isLoading: isCategoriesLoading,
-    } = useQuery({
-        queryKey: categoriesQueryKey,
-        queryFn: getCategories,
-        enabled: !isFixedCategory,
-        ...(initialCategories ? { initialData: initialCategories } : {}),
-    });
-
-    const selectedCategory =
-        fixedCategory?.code ?? (initialSelectedCategory || categories[0]?.code || '');
-    const productQueryKey = getProductsQueryKey({
-        category: selectedCategory,
+    const params = {
+        category: category.code,
         page: currentPage,
         size: PRODUCTS_PAGE_SIZE,
-    });
-    const canUseInitialProducts =
-        Boolean(initialProductsResponse) &&
-        currentPage === 1 &&
-        selectedCategory === initialSelectedCategory;
+    };
 
     const {
         data: productsResponse,
-        isError: isProductsError,
-        isLoading: isProductsLoading,
+        isError,
+        isLoading,
     } = useQuery({
-        queryKey: productQueryKey,
-        queryFn: () =>
-            getProducts({
-                category: selectedCategory,
-                page: currentPage,
-                size: PRODUCTS_PAGE_SIZE,
-            }),
-        enabled: selectedCategory.length > 0,
-        ...(canUseInitialProducts ? { initialData: initialProductsResponse } : {}),
+        queryKey: getProductsQueryKey(params),
+        queryFn: () => getProducts(params),
+        ...(currentPage === 1 && initialProductsResponse
+            ? { initialData: initialProductsResponse }
+            : {}),
     });
 
-    const isLoading = isCategoriesLoading || isProductsLoading;
     const productItems = useMemo<ProductGalleryItem[]>(
         () =>
             (productsResponse?.items ?? []).map((product) => ({
@@ -100,30 +86,15 @@ const Products = ({
         [productsResponse?.items],
     );
     const totalPages = productsResponse?.totalPages ?? 0;
-    const isCoffinItems = selectedCategory === COFFIN_CATEGORY_CODE;
-    const skeletonItems = useMemo(
-        () => Array.from({ length: SKELETON_ITEMS_COUNT }, (_, index) => index),
-        [],
-    );
-    const productCategoryPath = fixedCategory
-        ? getProductCategoryPath(fixedCategory.code)
-        : '/products';
+    const isCoffinItems = category.code === COFFIN_CATEGORY_CODE;
 
     useEffect(() => {
-        if (isFixedCategory || !isCategoriesError) return;
-
-        toast.error('Не удалось загрузить категории', {
-            toastId: 'products-categories-error',
-        });
-    }, [isCategoriesError, isFixedCategory]);
-
-    useEffect(() => {
-        if (!isProductsError) return;
+        if (!isError) return;
 
         toast.error('Не удалось загрузить товары', {
             toastId: 'products-error',
         });
-    }, [isProductsError]);
+    }, [isError]);
 
     const handleOpenImageGallery = (index: number) => {
         openImageGallery(productItems, index);
@@ -138,7 +109,7 @@ const Products = ({
 
     const handlePageChange = (page: number) => {
         setCurrentPage(page);
-        router.push(`${productCategoryPath}#Products`, {
+        router.push(`${getProductCategoryPath(category.code)}#Products`, {
             scroll: false,
         });
         document.getElementById('Products')?.scrollIntoView({
@@ -155,40 +126,27 @@ const Products = ({
             <div className={clsx('content-wrapper', 'content')}>
                 <div className={'header'}>
                     <p>Самые низкие цены в Хабаровске</p>
-                    <h2>{fixedCategory?.name ?? 'Товары'}</h2>
+                    <h2>{category.name}</h2>
                 </div>
-                {isLoading && (
-                    <ul
-                        className={clsx(s['items'], {
-                            [s['coffin-items']]: isCoffinItems,
-                        })}
-                    >
-                        {skeletonItems.map((item) => (
-                            <ProductSkeletonCard
-                                isCoffinItems={isCoffinItems}
-                                key={item}
-                            />
-                        ))}
-                    </ul>
-                )}
-                {!isLoading && (
-                    <ul
-                        className={clsx(s['items'], {
-                            [s['coffin-items']]: isCoffinItems,
-                        })}
-                    >
-                        {productItems.map((item, index) => (
-                            <ProductCard
-                                index={index}
-                                isCoffinItems={isCoffinItems}
-                                item={item}
-                                key={item.id}
-                                onAddToCart={handleAddToCart}
-                                onOpenImageGallery={handleOpenImageGallery}
-                            />
-                        ))}
-                    </ul>
-                )}
+                <ul className={clsx(s['items'], isCoffinItems && s['coffin-items'])}>
+                    {isLoading
+                        ? skeletonItems.map((item) => (
+                              <ProductSkeletonCard
+                                  isCoffinItems={isCoffinItems}
+                                  key={item}
+                              />
+                          ))
+                        : productItems.map((item, index) => (
+                              <ProductCard
+                                  index={index}
+                                  isCoffinItems={isCoffinItems}
+                                  item={item}
+                                  key={item.id}
+                                  onAddToCart={handleAddToCart}
+                                  onOpenImageGallery={handleOpenImageGallery}
+                              />
+                          ))}
+                </ul>
                 {!isLoading && totalPages > 1 && (
                     <nav
                         aria-label={'Пагинация товаров'}
@@ -201,7 +159,10 @@ const Products = ({
                             onClick={() => handlePageChange(1)}
                             type={'button'}
                         >
-                            {'<<'}
+                            <PageArrow
+                                back
+                                double
+                            />
                         </button>
                         <button
                             aria-label={'Предыдущая страница'}
@@ -210,7 +171,7 @@ const Products = ({
                             onClick={() => handlePageChange(currentPage - 1)}
                             type={'button'}
                         >
-                            {'<'}
+                            <PageArrow back />
                         </button>
                         {getPaginationItems(currentPage, totalPages).map((page) => (
                             <button
@@ -232,7 +193,7 @@ const Products = ({
                             onClick={() => handlePageChange(currentPage + 1)}
                             type={'button'}
                         >
-                            {'>'}
+                            <PageArrow />
                         </button>
                         <button
                             aria-label={'Последняя страница'}
@@ -241,7 +202,7 @@ const Products = ({
                             onClick={() => handlePageChange(totalPages)}
                             type={'button'}
                         >
-                            {'>>'}
+                            <PageArrow double />
                         </button>
                     </nav>
                 )}

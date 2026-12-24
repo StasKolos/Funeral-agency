@@ -6,10 +6,11 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { toast } from 'react-toastify';
 
-import type { OrderItemPayload } from '@/d-shared/api/orders';
-
 import { getProductsByIds, getProductsByIdsQueryKey } from '@/d-shared/api/products';
 import { useCart } from '@/d-shared/cart/cartContext';
+import { pages } from '@/d-shared/config/navigation';
+import Breadcrumbs from '@/d-shared/ui/breadcrumbs/breadcrumbs';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './cart.module.scss';
 import CartItemCard from './cartItemCard/cartItemCard';
@@ -18,10 +19,6 @@ import OrderForm from './orderForm/orderForm';
 
 const DEFAULT_SKELETON_ITEMS_COUNT = 3;
 const MAX_SKELETON_ITEMS_COUNT = 8;
-const priceFormatter = new Intl.NumberFormat('ru-RU');
-
-const formatPrice = (price: number) =>
-    priceFormatter.format(price).replaceAll('\u00a0', ' ').replaceAll('\u202f', ' ');
 
 const Cart = () => {
     const {
@@ -74,14 +71,6 @@ const Cart = () => {
             cartItems.reduce((total, { product, quantity }) => total + product.price * quantity, 0),
         [cartItems],
     );
-    const orderItems = useMemo<OrderItemPayload[]>(
-        () =>
-            items.map((item) => ({
-                productId: item.productId,
-                quantity: item.quantity,
-            })),
-        [items],
-    );
     const skeletonItemsCount = isHydrated
         ? Math.min(Math.max(items.length, DEFAULT_SKELETON_ITEMS_COUNT), MAX_SKELETON_ITEMS_COUNT)
         : DEFAULT_SKELETON_ITEMS_COUNT;
@@ -106,14 +95,17 @@ const Cart = () => {
             className={clsx('section-wrapper', s['wrapper'])}
         >
             <div className={clsx('content-wrapper', 'content')}>
-                <div className={'header'}>
-                    <p>Выбранные товары</p>
-                    <h1
-                        className={s['title']}
-                        id={'cart-title'}
-                    >
-                        Корзина
-                    </h1>
+                <div>
+                    <Breadcrumbs page={pages.cart} />
+                    <div className={'header'}>
+                        {!showEmptyCart && <p>Выбранные товары</p>}
+                        <h1
+                            className={s['title']}
+                            id={'cart-title'}
+                        >
+                            Корзина
+                        </h1>
+                    </div>
                 </div>
                 <div
                     aria-live={'polite'}
@@ -213,7 +205,7 @@ const Cart = () => {
                             </aside>
                             <OrderForm
                                 hasUnavailableItems={unavailableItems.length > 0}
-                                items={orderItems}
+                                items={items}
                                 onOrderCreated={clearCart}
                             />
                         </>

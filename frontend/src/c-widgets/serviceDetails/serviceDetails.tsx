@@ -1,11 +1,8 @@
-'use client';
-
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useId } from 'react';
 
 import { ServiceDetailsItem } from '@/d-shared/data/serviceDetailsItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
 
 import s from './serviceDetails.module.scss';
 
@@ -14,7 +11,6 @@ type ServiceDetailsProps = {
 };
 
 const ServiceDetails = ({ details }: ServiceDetailsProps) => {
-    const columnsRef = useScrollAnimation<HTMLDivElement>(s['animated']);
     const titleId = useId();
 
     return (
@@ -46,10 +42,7 @@ const ServiceDetails = ({ details }: ServiceDetailsProps) => {
                             )}
                         </p>
                     )}
-                    <div
-                        className={s['columns']}
-                        ref={columnsRef}
-                    >
+                    <div className={s['columns']}>
                         <article className={s['column']}>
                             <h3>Что входит</h3>
                             <ul>

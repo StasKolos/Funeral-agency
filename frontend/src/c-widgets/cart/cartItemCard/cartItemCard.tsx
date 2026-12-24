@@ -1,10 +1,10 @@
-import { MAX_CART_ITEM_QUANTITY } from '@/d-shared/cart/cartContext';
+import { MAX_CART_ITEM_QUANTITY } from '@/d-shared/cart/cartItems';
 import ImageWithSkeleton from '@/d-shared/ui/imageWithSkeleton/imageWithSkeleton';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from '../cart.module.scss';
 
 const PRODUCT_IMAGE_SIZE = 180;
-const priceFormatter = new Intl.NumberFormat('ru-RU');
 
 type CartItemCardProps = {
     imageUrl: string;
@@ -15,9 +15,6 @@ type CartItemCardProps = {
     price: number;
     quantity: number;
 };
-
-const formatPrice = (price: number) =>
-    priceFormatter.format(price).replaceAll('\u00a0', ' ').replaceAll('\u202f', ' ');
 
 const CartItemCard = ({
     imageUrl,

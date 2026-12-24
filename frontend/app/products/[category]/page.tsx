@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { notFound, redirect } from 'next/navigation';
+import { cache } from 'react';
 
 import type { ProductCategory } from '@/d-shared/api/types';
 import type { SiteRoute } from '@/d-shared/seo/siteConfig';
@@ -11,15 +12,16 @@ import { getProducts } from '@/d-shared/api/products';
 import {
     createProductCategoryDescription,
     createProductCategoryTitle,
+} from '@/d-shared/products/productCategorySeo';
+import {
     findProductCategoryBySlug,
-    getCanonicalProductCategorySlug,
+    getProductCategoryLink,
     getProductCategoryPath,
+    getProductCategorySlug,
     PRODUCTS_PAGE_SIZE,
 } from '@/d-shared/products/productRoutes';
-import {
-    createPageJsonLdString,
-    createPageMetadata,
-} from '@/d-shared/seo/siteConfig';
+import JsonLd from '@/d-shared/seo/jsonLd';
+import { createPageJsonLd, createPageMetadata } from '@/d-shared/seo/siteConfig';
 
 type ProductCategoryRouteProps = {
     params: Promise<{
@@ -28,34 +30,19 @@ type ProductCategoryRouteProps = {
 };
 
 const createProductCategoryRoute = (category: ProductCategory): SiteRoute => ({
-    path: getProductCategoryPath(category.code),
+    ...getProductCategoryLink(category),
     title: createProductCategoryTitle(category),
     description: createProductCategoryDescription(category),
-    changeFrequency: 'weekly',
-    priority: 0.7,
 });
 
-const getProductCategoryData = async (categorySlug: string) => {
-    const canonicalSlug = getCanonicalProductCategorySlug(categorySlug);
-    const initialCategories = await getCategories();
-    const category = findProductCategoryBySlug(initialCategories, canonicalSlug);
+const getCategory = cache(async (slug: string) => {
+    const categories = await getCategories();
+    const category = findProductCategoryBySlug(categories, slug);
 
-    if (!category) return null;
+    if (!category) notFound();
 
-    const initialProductsResponse = await getProducts({
-        category: category.code,
-        page: 1,
-        size: PRODUCTS_PAGE_SIZE,
-    }).catch(() => undefined);
-
-    return {
-        category,
-        shouldRedirectToCanonicalPath: decodeURIComponent(categorySlug) !== canonicalSlug,
-        initialCategories,
-        initialProductsResponse,
-        initialSelectedCategory: category.code,
-    };
-};
+    return category;
+});
 
 export const dynamic = 'force-dynamic';
 
@@ -63,37 +50,31 @@ export const generateMetadata = async ({
     params,
 }: ProductCategoryRouteProps): Promise<Metadata> => {
     const { category: categorySlug } = await params;
-    const pageData = await getProductCategoryData(categorySlug).catch(() => null);
+    const category = await getCategory(categorySlug);
 
-    if (!pageData) return {};
-
-    return createPageMetadata(createProductCategoryRoute(pageData.category));
+    return createPageMetadata(createProductCategoryRoute(category));
 };
 
 const Page = async ({ params }: ProductCategoryRouteProps) => {
     const { category: categorySlug } = await params;
-    const pageData = await getProductCategoryData(categorySlug).catch(() => null);
+    const category = await getCategory(categorySlug);
 
-    if (!pageData) notFound();
-
-    if (pageData.shouldRedirectToCanonicalPath) {
-        redirect(getProductCategoryPath(pageData.category.code));
+    if (categorySlug !== getProductCategorySlug(category.code)) {
+        redirect(getProductCategoryPath(category.code));
     }
 
-    const route = createProductCategoryRoute(pageData.category);
-    const pageJsonLd = createPageJsonLdString(route);
+    const initialProductsResponse = await getProducts({
+        category: category.code,
+        page: 1,
+        size: PRODUCTS_PAGE_SIZE,
+    }).catch(() => undefined);
 
     return (
         <>
-            <script
-                dangerouslySetInnerHTML={{ __html: pageJsonLd }}
-                type={'application/ld+json'}
-            />
+            <JsonLd data={createPageJsonLd(createProductCategoryRoute(category))} />
             <ProductCategoryPage
-                category={pageData.category}
-                initialCategories={pageData.initialCategories}
-                initialProductsResponse={pageData.initialProductsResponse}
-                initialSelectedCategory={pageData.initialSelectedCategory}
+                category={category}
+                initialProductsResponse={initialProductsResponse}
             />
         </>
     );

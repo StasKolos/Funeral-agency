@@ -1,12 +1,7 @@
 import eslint from '@ws-serenity/eslint';
 
-const configFileGlobs = ['*.config.{js,mjs,cjs}', 'eslint.config.mjs'];
+const configFileGlobs = ['*.config.{js,mjs,cjs}'];
 const nextRuntimeGlobals = {
-    process: 'readonly',
-};
-const nodeGlobals = {
-    console: 'readonly',
-    module: 'readonly',
     process: 'readonly',
 };
 
@@ -18,15 +13,9 @@ export default [
         },
     },
     {
-        files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
+        files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}', ...configFileGlobs],
         languageOptions: {
             globals: nextRuntimeGlobals,
-        },
-    },
-    {
-        files: ['app/api/**/*.{ts,tsx}', ...configFileGlobs],
-        languageOptions: {
-            globals: nodeGlobals,
         },
     },
     {

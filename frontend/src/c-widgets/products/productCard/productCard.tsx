@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import ImageWithSkeleton from '@/d-shared/ui/imageWithSkeleton/imageWithSkeleton';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './productCard.module.scss';
 
@@ -8,7 +9,6 @@ const COFFIN_PRODUCT_IMAGE_HEIGHT = 150;
 const COFFIN_PRODUCT_IMAGE_WIDTH = 200;
 const PRODUCT_IMAGE_HEIGHT = 200;
 const PRODUCT_IMAGE_WIDTH = 150;
-const priceFormatter = new Intl.NumberFormat('ru-RU');
 
 export type ProductGalleryItem = {
     alt: string;
@@ -25,9 +25,6 @@ type ProductCardProps = {
     onAddToCart: (productId: number) => void;
     onOpenImageGallery: (index: number) => void;
 };
-
-const formatPrice = (price: number) =>
-    priceFormatter.format(price).replaceAll('\u00a0', ' ').replaceAll('\u202f', ' ');
 
 const ProductCard = ({
     index,

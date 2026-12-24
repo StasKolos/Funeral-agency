@@ -1,0 +1,37 @@
+.breadcrumbs {
+  margin-bottom: clamp(16px, 1.6vw, 24px);
+  color: var(--pine);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    column-gap: 12px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  li + li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 14px;
+    border-top: 1.5px solid;
+    border-right: 1.5px solid;
+    transform: rotate(45deg);
+  }
+  a {
+    padding-block: 4px;
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

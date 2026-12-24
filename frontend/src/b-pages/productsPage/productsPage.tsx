@@ -1,7 +1,10 @@
 import type { ProductCategory } from '@/d-shared/api/types';
 
+import Feedback from '@/c-widgets/feedback/feedback';
 import PageContent from '@/c-widgets/pageContent/pageContent';
 import ProductCategories from '@/c-widgets/products/productCategories/productCategories';
+import Reviews from '@/c-widgets/reviews/reviews';
+import { pages } from '@/d-shared/config/navigation';
 import { inlineText } from '@/d-shared/utils/inlineText';
 
 type ProductsPageProps = {
@@ -17,9 +20,12 @@ const ProductsPage = (props: ProductsPageProps) => (
     <PageContent
         mainDescription={MAIN_DESCRIPTION}
         mainHeader={'Ритуальные товары и принадлежности в Хабаровске'}
-        showReviews={true}
+        page={pages.products}
+        showFeedback={false}
     >
         <ProductCategories categories={props.initialCategories} />
+        <Feedback paper />
+        <Reviews highlighted />
     </PageContent>
 );
 

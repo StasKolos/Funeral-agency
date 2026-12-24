@@ -1,18 +1,15 @@
-'use client';
-
 import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import FuneralComparisonTable from '@/c-widgets/funeralComparisonTable/funeralComparisonTable';
-import { formatFuneralPackagePrice, funeralItems } from '@/d-shared/data/funeralItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
+import { agency } from '@/d-shared/config/agency';
+import { funeralItems } from '@/d-shared/data/funeralItems';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './funeralServices.module.scss';
 
 const FuneralServices = () => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section
             className={clsx('section-wrapper', s['wrapper'])}
@@ -23,10 +20,7 @@ const FuneralServices = () => {
                     <p>Стоимость организации похорон</p>
                     <h2>Тарифы на похороны</h2>
                 </div>
-                <ul
-                    className={s['items']}
-                    ref={listRef}
-                >
+                <ul className={s['items']}>
                     {funeralItems.map((item) => (
                         <li
                             className={s['item']}
@@ -35,19 +29,16 @@ const FuneralServices = () => {
                         >
                             <div className={s['item-header']}>
                                 <h3>{item.name}</h3>
-                                <p>{`От ${formatFuneralPackagePrice(item.price)} ₽`}</p>
+                                <p>{`От ${formatPrice(item.price)} ₽`}</p>
                             </div>
                             <div className={s['item-content']}>
                                 <Image
                                     alt={item.image.alt}
                                     className={s['image']}
                                     height={600}
-                                    sizes={[
-                                        '(max-width: 400px) calc(100vw - 88px)',
-                                        '(max-width: 600px) calc(100vw - 128px)',
-                                        '(max-width: 1100px) calc(100vw - 144px)',
-                                        '420px',
-                                    ].join(', ')}
+                                    sizes={
+                                        '(max-width: 720px) 90vw, (max-width: 1466px) 29vw, 422px'
+                                    }
                                     src={item.image.src}
                                     width={800}
                                 />
@@ -72,7 +63,7 @@ const FuneralServices = () => {
                             </div>
                             <Link
                                 className={s['button']}
-                                href={'tel:+79625873238'}
+                                href={agency.phoneLink}
                             >
                                 Заказать
                             </Link>

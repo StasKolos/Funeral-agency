@@ -1,4 +1,5 @@
-import { formatGraveImprovementPrice } from '@/d-shared/data/graveImprovementItems';
+import TableScroll from '@/d-shared/ui/tableScroll/tableScroll';
+import { formatPrice } from '@/d-shared/utils/formatPrice';
 
 import s from './graveImprovementPriceTable.module.scss';
 
@@ -106,8 +107,6 @@ const priceRows: PriceRow[] = [
     },
 ];
 
-const formatPrice = (price: number) => `от ${formatGraveImprovementPrice(price)} ₽`;
-
 const GraveImprovementPriceTable = () => (
     <section
         aria-labelledby={TITLE_ID}
@@ -118,21 +117,18 @@ const GraveImprovementPriceTable = () => (
             className={s['description']}
             id={DESCRIPTION_ID}
         >
-            Итоговая стоимость зависит от участка, материалов и объема работ. Точную смету
-            составим после бесплатного выезда, консультации и замеров.
+            Итоговая стоимость зависит от участка, материалов и объема работ. Точную смету составим
+            после бесплатного выезда, консультации и замеров.
         </p>
         <p
-            className={s['scroll-hint']}
+            className={s['visually-hidden']}
             id={SCROLL_HINT_ID}
         >
             Прокрутите таблицу в сторону, чтобы увидеть все данные
         </p>
-        <div
-            aria-describedby={`${DESCRIPTION_ID} ${SCROLL_HINT_ID}`}
-            aria-labelledby={TITLE_ID}
-            className={s['scroll-container']}
-            role={'region'}
-            tabIndex={0}
+        <TableScroll
+            descriptionId={`${DESCRIPTION_ID} ${SCROLL_HINT_ID}`}
+            titleId={TITLE_ID}
         >
             <table className={s['table']}>
                 <caption className={s['visually-hidden']}>
@@ -150,14 +146,14 @@ const GraveImprovementPriceTable = () => (
                     {priceRows.map((row) => (
                         <tr key={row.label}>
                             <th scope={'row'}>{row.label}</th>
-                            <td>{formatPrice(row.price)}</td>
+                            <td>{`от ${formatPrice(row.price)} ₽`}</td>
                             <td>{row.unit}</td>
                             <td>{row.note}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
-        </div>
+        </TableScroll>
     </section>
 );
 

@@ -5,8 +5,14 @@ import Header from '../header/header';
 
 const ContentLayout = ({ children }: PropsWithChildren) => (
     <>
+        <a
+            className={'skip-link'}
+            href={'#main-content'}
+        >
+            К содержанию
+        </a>
         <Header />
-        {children}
+        <main id={'main-content'}>{children}</main>
         <Footer />
     </>
 );

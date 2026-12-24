@@ -1,11 +1,8 @@
-'use client';
-
 import clsx from 'clsx';
 import Link from 'next/link';
 
 import type { ProductCategory } from '@/d-shared/api/types';
 
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
 import { getProductCategoryPath } from '@/d-shared/products/productRoutes';
 import ImageWithSkeleton from '@/d-shared/ui/imageWithSkeleton/imageWithSkeleton';
 
@@ -20,8 +17,6 @@ type ProductCategoriesProps = {
 };
 
 const ProductCategories = ({ categories = [] }: ProductCategoriesProps) => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section
             className={clsx('section-wrapper', s['wrapper'])}
@@ -42,10 +37,7 @@ const ProductCategories = ({ categories = [] }: ProductCategoriesProps) => {
                         <p className={s['empty']}>Категории товаров временно недоступны</p>
                     )}
                     {categories.length > 0 && (
-                        <ul
-                            className={s['items']}
-                            ref={listRef}
-                        >
+                        <ul className={s['items']}>
                             {categories.map((category, index) => {
                                 const imageSrc =
                                     category.imageUrl ??

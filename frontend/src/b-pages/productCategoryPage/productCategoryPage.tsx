@@ -1,5 +1,3 @@
-import type { ProductCategory } from '@/d-shared/api/types';
-
 import Faq from '@/c-widgets/faq/faq';
 import PageContent from '@/c-widgets/pageContent/pageContent';
 import ProductCategoryDetails from '@/c-widgets/productCategoryDetails/productCategoryDetails';
@@ -11,13 +9,10 @@ import { getProductCategoryFaqItems } from '@/d-shared/products/productCategoryF
 import {
     createProductCategoryH1,
     createProductCategoryMainDescription,
-} from '@/d-shared/products/productRoutes';
+} from '@/d-shared/products/productCategorySeo';
+import { getProductCategoryLink } from '@/d-shared/products/productRoutes';
 
-type ProductCategoryPageProps = ProductsProps & {
-    category: ProductCategory;
-};
-
-const ProductCategoryPage = ({ category, ...productsProps }: ProductCategoryPageProps) => {
+const ProductCategoryPage = ({ category, initialProductsResponse }: ProductsProps) => {
     const categoryDetails = getProductCategoryDetails(category.code);
     const categoryFaqItems = getProductCategoryFaqItems(category.code);
 
@@ -25,12 +20,13 @@ const ProductCategoryPage = ({ category, ...productsProps }: ProductCategoryPage
         <PageContent
             mainDescription={createProductCategoryMainDescription(category)}
             mainHeader={createProductCategoryH1(category)}
+            page={getProductCategoryLink(category)}
             reviewItems={getProductCategoryReviews(category.code)}
             showReviews={true}
         >
             <Products
-                {...productsProps}
-                fixedCategory={category}
+                category={category}
+                initialProductsResponse={initialProductsResponse}
             />
             <ProductOrderProcess />
             {categoryDetails && <ProductCategoryDetails details={categoryDetails} />}

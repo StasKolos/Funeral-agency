@@ -1,0 +1,57 @@
+@use '@/d-shared/styles/elements';
+
+.wrapper {
+  background: var(--paper);
+}
+.items {
+  display: grid;
+  gap: var(--gap);
+}
+.item {
+  display: grid;
+  gap: 24px;
+  padding-top: var(--gap);
+  border-top: 1px solid var(--rule);
+}
+.item-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  h3 {
+    font: 600 clamp(1.75rem, 2.7vw, 2.375rem)/1.12 var(--heading);
+  }
+  p {
+    color: var(--pine);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.item-content {
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.button {
+  @include elements.button;
+  justify-self: start;
+  min-width: min(100%, 224px);
+}
+@media (max-width: 720px) {
+  .item-content {
+    grid-template-columns: 1fr;
+  }
+  .button {
+    width: 100%;
+  }
+}

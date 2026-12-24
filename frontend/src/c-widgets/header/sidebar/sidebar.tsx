@@ -1,7 +1,6 @@
 'use client';
 
 import clsx from 'clsx';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -32,12 +31,16 @@ const Sidebar = () => {
                 onClick={handleClick}
                 type={'button'}
             >
-                <Image
-                    alt={'Иконка бокового меню'}
-                    height={40}
-                    src={'/sidebar-icon.svg'}
-                    width={40}
-                />
+                <svg
+                    aria-hidden={true}
+                    fill={'none'}
+                    stroke={'currentColor'}
+                    strokeLinecap={'round'}
+                    strokeWidth={1.75}
+                    viewBox={'0 0 24 24'}
+                >
+                    <path d={isOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'} />
+                </svg>
             </button>
             <div
                 aria-hidden={!isOpen}

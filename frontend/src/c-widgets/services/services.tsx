@@ -1,17 +1,12 @@
-'use client';
-
 import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { servicesItems } from '@/d-shared/data/servicesItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
 
 import s from './services.module.scss';
 
 const Services = () => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section
             className={clsx('section-wrapper', s['wrapper'])}
@@ -22,10 +17,7 @@ const Services = () => {
                     <p>Самые доступные цены в Хабаровске</p>
                     <h2>Услуги</h2>
                 </div>
-                <ul
-                    className={s['items']}
-                    ref={listRef}
-                >
+                <ul className={s['items']}>
                     {servicesItems.map((item, index) => (
                         <li
                             className={s['item']}
@@ -40,12 +32,9 @@ const Services = () => {
                                     alt={item.img.alt}
                                     className={s['image']}
                                     height={600}
-                                    sizes={[
-                                        '(max-width: 400px) calc(100vw - 88px)',
-                                        '(max-width: 600px) calc(100vw - 128px)',
-                                        '(max-width: 1100px) calc(100vw - 144px)',
-                                        '420px',
-                                    ].join(', ')}
+                                    sizes={
+                                        '(max-width: 720px) 90vw, (max-width: 1466px) 29vw, 422px'
+                                    }
                                     src={item.img.src}
                                     width={800}
                                 />

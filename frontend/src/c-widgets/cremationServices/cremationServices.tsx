@@ -1,21 +1,14 @@
-'use client';
-
 import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import CremationComparisonTable from '@/c-widgets/cremationComparisonTable/cremationComparisonTable';
-import {
-    cremationItems,
-    formatCremationOptionPrice,
-} from '@/d-shared/data/cremationItems';
-import { useScrollAnimation } from '@/d-shared/hooks/useScrollAnimation';
+import { agency } from '@/d-shared/config/agency';
+import { cremationItems, formatCremationOptionPrice } from '@/d-shared/data/cremationItems';
 
 import s from './cremationServices.module.scss';
 
 const CremationServices = () => {
-    const listRef = useScrollAnimation<HTMLUListElement>(s['animated']);
-
     return (
         <section
             className={clsx('section-wrapper', s['wrapper'])}
@@ -26,10 +19,7 @@ const CremationServices = () => {
                     <p>Стоимость организации кремации</p>
                     <h2>Варианты кремации</h2>
                 </div>
-                <ul
-                    className={s['items']}
-                    ref={listRef}
-                >
+                <ul className={s['items']}>
                     {cremationItems.map((item) => (
                         <li
                             className={s['item']}
@@ -45,12 +35,9 @@ const CremationServices = () => {
                                     alt={item.image.alt}
                                     className={s['image']}
                                     height={600}
-                                    sizes={[
-                                        '(max-width: 400px) calc(100vw - 88px)',
-                                        '(max-width: 600px) calc(100vw - 128px)',
-                                        '(max-width: 1100px) calc(100vw - 144px)',
-                                        '420px',
-                                    ].join(', ')}
+                                    sizes={
+                                        '(max-width: 720px) 90vw, (max-width: 1466px) 29vw, 422px'
+                                    }
                                     src={item.image.src}
                                     width={800}
                                 />
@@ -75,7 +62,7 @@ const CremationServices = () => {
                             </div>
                             <Link
                                 className={s['button']}
-                                href={'tel:+79625873238'}
+                                href={agency.phoneLink}
                             >
                                 Заказать
                             </Link>
